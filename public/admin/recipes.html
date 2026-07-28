@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מתכונים - פאנל ניהול</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+.recipe-card { background:#fff; border:2px solid #E8D2B8; border-radius:14px; padding:16px; margin-bottom:14px; }
+.recipe-card summary { font-size:22px; font-weight:bold; cursor:pointer; }
+.row2 { display:flex; gap:14px; }
+.row2 > div { flex:1; }
+table.ing-table { width:100%; border-collapse:collapse; margin-top:10px; font-size:16px; }
+table.ing-table th, table.ing-table td { padding:8px 10px; border-bottom:1px solid #EEE0CC; text-align:right; }
+table.ing-table th { background:#EFE2CC; font-size:14px; }
+table.ing-table input[type=text] { width:100%; padding:6px 8px; border-radius:6px; border:2px solid #D8C3A5; font-family:inherit; font-size:15px; }
+table.ing-table input[type=number] { width:90px; padding:6px 8px; border-radius:6px; border:2px solid #D8C3A5; font-family:inherit; font-size:15px; }
+table.ing-table input.ing-order { width:56px; }
+table.ing-table input.ing-note { width:100%; }
+</style>
+</head>
+<body>
+<header class="top">
+  <span>🔐 פאנל ניהול</span>
+  <a href="/index.html">לאפליקציה</a>
+</header>
+<div class="container">
+  <div class="admin-nav">
+    <a href="/admin/dashboard.html">חלוקת משימות</a>
+    <a href="/admin/plan.html">תוכנית ייצור</a>
+    <a href="/admin/recipes.html" class="active">מתכונים</a>
+    <a href="/admin/checklists.html">צ'ק-ליסטים</a>
+    <a href="/admin/employees.html">עובדים</a>
+  </div>
+  <h1>מתכונים</h1>
+  <p class="small">כל מתכון מוגדר באחוזי אפייה ביחס לקמח (100%). "משקל ליחידה" נדרש רק אם רוצים להזין כמות לפי מספר יחידות (למשל עוגייה/ככר) ולא רק לפי ק"ג.</p>
+  <div id="list"></div>
+
+  <h2>הוספת מתכון חדש</h2>
+  <div class="row2">
+    <div class="form-group"><label>שם המתכון</label><input type="text" id="newTitle"></div>
+    <div class="form-group"><label>משקל ליחידה (גרם, אופציונלי)</label><input type="number" id="newUnitWeight"></div>
+  </div>
+  <div class="form-group"><label>תווית יחידה (למשל: ככר / עוגייה)</label><input type="text" id="newUnitLabel" value="יחידה"></div>
+  <p class="small">"סדר" קובע באיזה סדר יראה העובד את הרכיבים בזמן הביצוע. "הערות" הוא טקסט חופשי שיוצג לעובד ליד הרכיב (למשל: "להוסיף בהדרגה").</p>
+  <table class="ing-table">
+    <thead><tr><th>סדר</th><th>חומר גלם</th><th>אחוז (%)</th><th>הערות</th><th></th></tr></thead>
+    <tbody id="newIngRows"></tbody>
+  </table>
+  <button class="btn secondary mt" id="addRowBtn" style="font-size:15px;padding:8px 14px">+ הוספת רכיב</button>
+  <div class="mt">
+    <button class="btn" id="addBtn">הוסף מתכון</button>
+  </div>
+</div>
+<script src="/common.js"></script>
+<script>
+requireAdminAuth();
+
+function ingredientRowHTML(name, percentPct, order, note) {
+  return `
+    <tr>
+      <td><input type="number" class="ing-order" value="${order !== undefined && order !== null ? order : ''}" placeholder="#"></td>
+      <td><input type="text" class="ing-name" value="${name || ''}" placeholder="שם חומר הגלם"></td>
+      <td><input type="number" class="ing-pct" value="${percentPct !== undefined ? percentPct : ''}" step="0.1" placeholder="%"></td>
+      <td><input type="text" class="ing-note" value="${note ? note.replace(/"/g, '&quot;') : ''}" placeholder="הערה לעובד (רשות)"></td>
+      <td><button type="button" class="link-btn ing-remove">מחק</button></td>
+    </tr>
+  `;
+}
+
+function wireRemoveButtons(tbody) {
+  tbody.querySelectorAll('.ing-remove').forEach(b => {
+    b.onclick = () => b.closest('tr').remove();
+  });
+}
+
+function readIngredientsFromTable(tbody) {
+  const rows = Array.from(tbody.querySelectorAll('tr'));
+  return rows.map((row, idx) => {
+    const name = row.querySelector('.ing-name').value.trim();
+    const pct = parseFloat(row.querySelector('.ing-pct').value);
+    const orderRaw = row.querySelector('.ing-order').value;
+    const order = orderRaw === '' ? idx + 1 : parseFloat(orderRaw);
+    const note = row.querySelector('.ing-note').value.trim();
+    return { name, percent: isNaN(pct) ? null : pct / 100, order, note };
+  }).filter(i => i.name && i.percent !== null);
+}
+
+const newIngRows = document.getElementById('newIngRows');
+function addNewRow() {
+  const nextOrder = newIngRows.querySelectorAll('tr').length + 1;
+  newIngRows.insertAdjacentHTML('beforeend', ingredientRowHTML('', undefined, nextOrder, ''));
+  wireRemoveButtons(newIngRows);
+}
+document.getElementById('addRowBtn').onclick = addNewRow;
+for (let i = 0; i < 4; i++) addNewRow();
+
+async function load() {
+  const recipes = await adminGet('/api/admin/data').then(d => d.recipes);
+  document.querySelector('h1').textContent = `מתכונים (${recipes.length})`;
+  document.getElementById('list').innerHTML = recipes.map(r => `
+    <details class="recipe-card">
+      <summary>${r.title} <span class="small">(${r.ingredients.length} רכיבים${r.unitWeightGrams ? ', ' + r.unitWeightGrams + ' גרם ל' + (r.unitLabel||'יחידה') : ''})</span></summary>
+
+      <div class="mt" data-view="${r.id}">
+        <table class="ing-table">
+          <thead><tr><th>#</th><th>חומר גלם</th><th>אחוז אפייה</th><th>הערות</th></tr></thead>
+          <tbody>
+            ${r.ingredients
+              .map((ing, idx) => ({ ing, idx }))
+              .sort((a, b) => {
+                const ao = (a.ing.order === undefined || a.ing.order === null) ? a.idx : a.ing.order;
+                const bo = (b.ing.order === undefined || b.ing.order === null) ? b.idx : b.ing.order;
+                return ao - bo;
+              })
+              .map((x, i) => `<tr><td>${i + 1}</td><td>${x.ing.name}</td><td>${Math.round(x.ing.percent * 1000) / 10}%</td><td class="small">${x.ing.note || ''}</td></tr>`)
+              .join('')}
+          </tbody>
+        </table>
+        <div class="btn-row">
+          <button class="btn" data-editbtn="${r.id}">ערוך מתכון</button>
+          <button class="btn secondary" data-del="${r.id}">מחק מתכון</button>
+        </div>
+      </div>
+
+      <div class="mt" data-edit="${r.id}" style="display:none">
+        <p class="small" style="color:#B23A3A">שינוי כאן משנה את נוסחת האפייה בפועל. יש לוודא שהאחוזים החדשים נכונים לפני שמירה.</p>
+        <div class="row2">
+          <div class="form-group"><label>שם המתכון</label><input type="text" value="${r.title}" data-f="title" data-id="${r.id}"></div>
+          <div class="form-group"><label>משקל ליחידה (גרם)</label><input type="number" value="${r.unitWeightGrams || ''}" data-f="unitWeightGrams" data-id="${r.id}"></div>
+        </div>
+        <div class="form-group"><label>תווית יחידה</label><input type="text" value="${r.unitLabel || 'יחידה'}" data-f="unitLabel" data-id="${r.id}"></div>
+        <label class="small">רכיבים (האחוז הוא ביחס לקמח = 100%). "סדר" קובע את הסדר שבו העובד יראה את הרכיבים בביצוע. "הערות" מוצג לעובד ליד הרכיב.</label>
+        <table class="ing-table" data-ingtable="${r.id}">
+          <thead><tr><th>סדר</th><th>חומר גלם</th><th>אחוז (%)</th><th>הערות</th><th></th></tr></thead>
+          <tbody>
+            ${r.ingredients
+              .map((ing, idx) => ({ ing, idx }))
+              .sort((a, b) => {
+                const ao = (a.ing.order === undefined || a.ing.order === null) ? a.idx : a.ing.order;
+                const bo = (b.ing.order === undefined || b.ing.order === null) ? b.idx : b.ing.order;
+                return ao - bo;
+              })
+              .map((x, i) => ingredientRowHTML(x.ing.name, Math.round(x.ing.percent * 1000) / 10, x.ing.order !== undefined && x.ing.order !== null ? x.ing.order : i + 1, x.ing.note))
+              .join('')}
+          </tbody>
+        </table>
+        <button type="button" class="btn secondary mt" data-addrow="${r.id}" style="font-size:15px;padding:8px 14px">+ הוספת רכיב</button>
+        <div class="btn-row">
+          <button class="btn" data-save="${r.id}">שמור שינויים</button>
+          <button class="btn secondary" data-cancel="${r.id}">ביטול</button>
+        </div>
+      </div>
+    </details>
+  `).join('') || '<p class="small">אין עדיין מתכונים</p>';
+
+  document.querySelectorAll('[data-editbtn]').forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.editbtn;
+      document.querySelector(`[data-view="${id}"]`).style.display = 'none';
+      document.querySelector(`[data-edit="${id}"]`).style.display = 'block';
+    };
+  });
+  document.querySelectorAll('[data-cancel]').forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.cancel;
+      document.querySelector(`[data-edit="${id}"]`).style.display = 'none';
+      document.querySelector(`[data-view="${id}"]`).style.display = 'block';
+    };
+  });
+  document.querySelectorAll('[data-addrow]').forEach(btn => {
+    btn.onclick = () => {
+      const tbody = document.querySelector(`[data-ingtable="${btn.dataset.addrow}"] tbody`);
+      tbody.insertAdjacentHTML('beforeend', ingredientRowHTML('', undefined));
+      wireRemoveButtons(tbody);
+    };
+  });
+  document.querySelectorAll('[data-ingtable] tbody').forEach(tbody => wireRemoveButtons(tbody));
+  document.querySelectorAll('[data-save]').forEach(btn => {
+    btn.onclick = async () => {
+      const id = btn.dataset.save;
+      const recipe = recipes.find(r => r.id === id);
+      if (!confirm(`לשנות את נוסחת האפייה של "${recipe.title}"? זה ישפיע על כל ייצור עתידי של המוצר הזה.`)) return;
+      const title = document.querySelector(`[data-f="title"][data-id="${id}"]`).value.trim();
+      const unitWeightGrams = parseFloat(document.querySelector(`[data-f="unitWeightGrams"][data-id="${id}"]`).value) || null;
+      const unitLabel = document.querySelector(`[data-f="unitLabel"][data-id="${id}"]`).value.trim() || 'יחידה';
+      const tbody = document.querySelector(`[data-ingtable="${id}"] tbody`);
+      const ingredients = readIngredientsFromTable(tbody);
+      if (!title || ingredients.length === 0) { alert('יש למלא שם מתכון ולפחות רכיב אחד עם שם ואחוז'); return; }
+      try {
+        await adminPost('/api/admin/recipes', { id, title, unitWeightGrams, unitLabel, ingredients });
+        alert('נשמר בהצלחה');
+        load();
+      } catch (e) {
+        alert(e.message || 'שגיאה בשמירה');
+      }
+    };
+  });
+  document.querySelectorAll('[data-del]').forEach(btn => {
+    btn.onclick = async () => {
+      const id = btn.dataset.del;
+      const recipe = recipes.find(r => r.id === id);
+      if (!confirm(`למחוק את המתכון "${recipe.title}"? לא ניתן לשחזר.`)) return;
+      try {
+        await adminDelete(`/api/admin/recipes/${id}`);
+        load();
+      } catch (e) {
+        alert(e.message || 'שגיאה במחיקה');
+      }
+    };
+  });
+}
+
+document.getElementById('addBtn').onclick = async () => {
+  const title = document.getElementById('newTitle').value.trim();
+  const unitWeightGrams = parseFloat(document.getElementById('newUnitWeight').value) || null;
+  const unitLabel = document.getElementById('newUnitLabel').value.trim() || 'יחידה';
+  const ingredients = readIngredientsFromTable(newIngRows);
+  if (!title || ingredients.length === 0) { alert('יש למלא שם מתכון ולפחות רכיב אחד עם שם ואחוז'); return; }
+  try {
+    await adminPost('/api/admin/recipes', { title, unitWeightGrams, unitLabel, ingredients });
+    document.getElementById('newTitle').value = '';
+    document.getElementById('newUnitWeight').value = '';
+    newIngRows.innerHTML = '';
+    for (let i = 0; i < 4; i++) addNewRow();
+    load();
+  } catch (e) {
+    alert(e.message || 'שגיאה בהוספה');
+  }
+};
+
+load();
+</script>
+</body>
+</html>

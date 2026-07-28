@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תוכנית ייצור - פאנל ניהול</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <span>🔐 פאנל ניהול</span>
+  <a href="/index.html">לאפליקציה</a>
+</header>
+<div class="container">
+  <div class="admin-nav">
+    <a href="/admin/dashboard.html">חלוקת משימות</a>
+    <a href="/admin/plan.html" class="active">תוכנית ייצור</a>
+    <a href="/admin/recipes.html">מתכונים</a>
+    <a href="/admin/checklists.html">צ'ק-ליסטים</a>
+    <a href="/admin/employees.html">עובדים</a>
+  </div>
+
+  <div class="form-group" style="max-width:220px">
+    <label>תאריך</label>
+    <input type="date" id="dateInput">
+  </div>
+
+  <h1>הוספת ייצור להיום</h1>
+  <div class="row-form">
+    <div class="form-group">
+      <label>מתכון</label>
+      <select id="recipeSelect"></select>
+    </div>
+    <div class="form-group">
+      <label>אופן הזנת הכמות</label>
+      <select id="modeSelect">
+        <option value="kg">משקל בצק כולל (ק"ג)</option>
+        <option value="units">מספר יחידות</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label id="qtyLabel">כמות (ק"ג)</label>
+      <input type="number" id="qtyInput" step="0.1" min="0">
+    </div>
+  </div>
+  <button class="btn" id="previewBtn">חשב כמויות</button>
+  <div id="previewBox" style="margin-top:16px"></div>
+
+  <h2 class="mt">ייצור מתוכנן לתאריך שנבחר</h2>
+  <div id="productionsList"></div>
+
+  <h2 class="mt">הקצאת צ'ק-ליסט</h2>
+  <div class="row-form">
+    <div class="form-group">
+      <label>צ'ק-ליסט</label>
+      <select id="checklistSelect"></select>
+    </div>
+    <div class="form-group">
+      <label>עובד</label>
+      <select id="checklistEmployeeSelect"></select>
+    </div>
+  </div>
+  <button class="btn" id="assignChecklistBtn">הקצה</button>
+
+  <style>
+    .row-form { display:flex; gap:14px; flex-wrap:wrap; }
+    .row-form .form-group { flex:1; min-width:200px; }
+  </style>
+</div>
+<script src="/common.js"></script>
+<script>
+requireAdminAuth();
+let db = null;
+let lastPreview = null;
+
+const dateInput = document.getElementById('dateInput');
+dateInput.value = todayStr();
+dateInput.onchange = loadProductions;
+
+document.getElementById('modeSelect').onchange = () => {
+  const mode = document.getElementById('modeSelect').value;
+  document.getElementById('qtyLabel').textContent = mode === 'kg' ? 'כמות (ק"ג)' : 'מספר יחידות';
+};
+
+async function loadAll() {
+  db = await adminGet('/api/admin/data');
+  document.getElementById('recipeSelect').innerHTML = db.recipes.map(r => `<option value="${r.id}">${r.title}</option>`).join('');
+  document.getElementById('checklistSelect').innerHTML = db.checklists.map(c => `<option value="${c.id}">${c.icon} ${c.title}</option>`).join('');
+  const empOptions = db.employees.map(e => `<option value="${e.id}">${e.name}</option>`).join('');
+  document.getElementById('checklistEmployeeSelect').innerHTML = empOptions || '<option value="">אין עובדים</option>';
+  await loadProductions();
+}
+
+document.getElementById('previewBtn').onclick = async () => {
+  const recipeId = document.getElementById('recipeSelect').value;
+  const mode = document.getElementById('modeSelect').value;
+  const inputValue = parseFloat(document.getElementById('qtyInput').value);
+  const box = document.getElementById('previewBox');
+  if (!inputValue || inputValue <= 0) { box.innerHTML = '<p style="color:#B23A3A">יש להזין כמות תקינה</p>'; return; }
+  try {
+    const result = await adminPost('/api/admin/compute-preview', { recipeId, mode, inputValue });
+    lastPreview = { recipeId, mode, inputValue };
+    box.innerHTML = `
+      <table class="admin-table">
+        <thead><tr><th>חומר גלם</th><th>כמות</th></tr></thead>
+        <tbody>${result.computedIngredients.map(i => `<tr><td>${i.name}</td><td>${formatWeight(i.grams)}</td></tr>`).join('')}</tbody>
+      </table>
+      <button class="btn mt" id="confirmAddBtn">הוסף לתוכנית של ${dateInput.value}</button>
+    `;
+    document.getElementById('confirmAddBtn').onclick = async () => {
+      await adminPost('/api/admin/productions', { date: dateInput.value, ...lastPreview });
+      box.innerHTML = '<p style="color:#2E6B2E">נוסף בהצלחה!</p>';
+      loadProductions();
+    };
+  } catch (e) {
+    box.innerHTML = `<p style="color:#B23A3A">${e.message}</p>`;
+  }
+};
+
+async function loadProductions() {
+  const list = document.getElementById('productionsList');
+  list.innerHTML = 'טוען...';
+  const productions = await adminGet(`/api/admin/productions?date=${dateInput.value}`);
+  if (productions.length === 0) {
+    list.innerHTML = '<p class="small">אין עדיין ייצור מתוכנן לתאריך זה</p>';
+    return;
+  }
+  list.innerHTML = productions.map(p => {
+    const recipe = db.recipes.find(r => r.id === p.recipeId);
+    const qtyLabel = p.mode === 'units' ? `${p.inputValue} ${recipe ? recipe.unitLabel : ''}` : `${p.inputValue} ק"ג`;
+    const empOptions = db.employees.map(e => `<option value="${e.id}">${e.name}</option>`).join('');
+    return `
+      <div class="recipe-card-like" style="background:#fff;border:2px solid #E8D2B8;border-radius:12px;padding:14px;margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong>${recipe ? recipe.title : '(נמחק)'} - ${qtyLabel}</strong>
+          <div>
+            <button class="link-btn" data-editprod="${p.id}">ערוך</button>
+            <button class="link-btn" data-delprod="${p.id}">מחק</button>
+          </div>
+        </div>
+        <div id="edit-box-${p.id}"></div>
+        <div style="display:flex;gap:10px;margin-top:10px;align-items:center">
+          <select data-empselect="${p.id}">${empOptions || '<option value="">אין עובדים</option>'}</select>
+          <button class="btn" data-assign="${p.id}" style="padding:10px 16px;font-size:16px">שבץ לעובד</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  document.querySelectorAll('[data-delprod]').forEach(btn => {
+    btn.onclick = async () => {
+      if (!confirm('למחוק את הייצור המתוכנן? גם השיבוצים לעובדים על הייצור הזה יימחקו.')) return;
+      try {
+        await adminDelete(`/api/admin/productions/${btn.dataset.delprod}`);
+        await loadProductions();
+      } catch (e) {
+        alert(e.message || 'שגיאה במחיקה');
+      }
+    };
+  });
+  document.querySelectorAll('[data-editprod]').forEach(btn => {
+    btn.onclick = () => {
+      const p = productions.find(x => x.id === btn.dataset.editprod);
+      const recipe = db.recipes.find(r => r.id === p.recipeId);
+      const box = document.getElementById(`edit-box-${p.id}`);
+      if (box.dataset.open === '1') { box.innerHTML = ''; box.dataset.open = ''; return; }
+      box.dataset.open = '1';
+      box.innerHTML = `
+        <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;align-items:center">
+          <select data-editmode>
+            <option value="kg" ${p.mode === 'kg' ? 'selected' : ''}>משקל בצק כולל (ק"ג)</option>
+            <option value="units" ${p.mode === 'units' ? 'selected' : ''}>מספר יחידות</option>
+          </select>
+          <input type="number" step="0.1" min="0" data-editqty value="${p.inputValue}" style="width:120px;padding:8px;border-radius:8px;border:2px solid #D8C3A5">
+          <button class="btn" data-saveedit style="padding:8px 14px;font-size:15px">עדכן כמות</button>
+        </div>
+      `;
+      box.querySelector('[data-saveedit]').onclick = async () => {
+        const mode = box.querySelector('[data-editmode]').value;
+        const inputValue = parseFloat(box.querySelector('[data-editqty]').value);
+        if (!inputValue || inputValue <= 0) { alert('יש להזין כמות תקינה'); return; }
+        await adminPost('/api/admin/productions', { id: p.id, date: p.date, recipeId: p.recipeId, mode, inputValue });
+        loadProductions();
+      };
+    };
+  });
+  document.querySelectorAll('[data-assign]').forEach(btn => {
+    btn.onclick = async () => {
+      const prodId = btn.dataset.assign;
+      const employeeId = document.querySelector(`[data-empselect="${prodId}"]`).value;
+      if (!employeeId) { alert('אין עובדים במערכת'); return; }
+      await adminPost('/api/admin/assignments', { date: dateInput.value, employeeId, type: 'production', refId: prodId });
+      alert('שובץ בהצלחה');
+    };
+  });
+}
+
+document.getElementById('assignChecklistBtn').onclick = async () => {
+  const refId = document.getElementById('checklistSelect').value;
+  const employeeId = document.getElementById('checklistEmployeeSelect').value;
+  if (!employeeId) { alert('אין עובדים במערכת'); return; }
+  await adminPost('/api/admin/assignments', { date: dateInput.value, employeeId, type: 'checklist', refId });
+  alert('הוקצה בהצלחה');
+};
+
+loadAll();
+</script>
+</body>
+</html>

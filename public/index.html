@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>עוזר המאפייה</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <span>🥖 עוזר המאפייה</span>
+  <a href="/admin/login.html">כניסת מנהל</a>
+</header>
+<div class="container">
+  <h1>מי אתה?</h1>
+  <p>לחצו על השם שלכם כדי לראות את המשימות של היום</p>
+  <div id="grid" class="grid"></div>
+</div>
+<script src="/common.js"></script>
+<script>
+async function init() {
+  const grid = document.getElementById('grid');
+  try {
+    const employees = await apiGet('/api/employees');
+    if (employees.length === 0) {
+      grid.innerHTML = '<div class="empty-state">עדיין אין עובדים במערכת.<br>מנהל צריך להוסיף עובדים בפאנל הניהול.</div>';
+      return;
+    }
+    grid.innerHTML = '';
+    employees.forEach((emp) => {
+      const card = document.createElement('a');
+      card.className = 'card';
+      card.href = '/tasks.html';
+      card.innerHTML = `<span class="emoji">🙂</span>${emp.name}`;
+      card.onclick = () => localStorage.setItem('employeeId', emp.id);
+      grid.appendChild(card);
+    });
+  } catch (e) {
+    grid.innerHTML = '<div class="empty-state">שגיאה בטעינת רשימת העובדים</div>';
+  }
+}
+init();
+</script>
+</body>
+</html>

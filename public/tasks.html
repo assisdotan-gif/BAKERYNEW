@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>המשימות שלי - עוזר המאפייה</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <span id="empName">המשימות שלי</span>
+  <a href="/index.html" onclick="localStorage.removeItem('employeeId')">החלף עובד</a>
+</header>
+<div class="container">
+  <h1>המשימות שלי היום</h1>
+  <div id="grid" class="grid"></div>
+</div>
+<script src="/common.js"></script>
+<script>
+requireEmployee();
+
+async function init() {
+  const grid = document.getElementById('grid');
+  const employeeId = getEmployeeId();
+  try {
+    const [employees, tasks] = await Promise.all([
+      apiGet('/api/employees'),
+      apiGet(`/api/my-tasks?employeeId=${employeeId}&date=${todayStr()}`),
+    ]);
+    const emp = employees.find((e) => e.id === employeeId);
+    document.getElementById('empName').textContent = emp ? `שלום, ${emp.name}` : 'המשימות שלי';
+
+    if (tasks.length === 0) {
+      grid.innerHTML = '<div class="empty-state">אין לך משימות להיום 🎉</div>';
+      return;
+    }
+    grid.innerHTML = '';
+    tasks.forEach((t) => {
+      const card = document.createElement('a');
+      card.className = 'card' + (t.status === 'done' ? ' done' : '');
+      const href = t.type === 'production' ? `/production.html?id=${t.id}` : `/checklist.html?id=${t.id}`;
+      card.href = href;
+      card.innerHTML = `
+        <span class="emoji">${t.icon}</span>
+        ${t.title}
+        ${t.subtitle ? `<div class="subtitle">${t.subtitle}</div>` : ''}
+        <div class="status">${t.status === 'done' ? '✅ בוצע' : '⏳ לביצוע'}</div>
+      `;
+      grid.appendChild(card);
+    });
+  } catch (e) {
+    grid.innerHTML = '<div class="empty-state">שגיאה בטעינת המשימות</div>';
+  }
+}
+init();
+</script>
+</body>
+</html>

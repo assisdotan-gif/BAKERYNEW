@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פאנל ניהול - עוזר המאפייה</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <span>🔐 פאנל ניהול</span>
+  <a href="/index.html">לאפליקציה</a>
+</header>
+<div class="container">
+  <div class="admin-nav">
+    <a href="/admin/dashboard.html" class="active">חלוקת משימות</a>
+    <a href="/admin/plan.html">תוכנית ייצור</a>
+    <a href="/admin/recipes.html">מתכונים</a>
+    <a href="/admin/checklists.html">צ'ק-ליסטים</a>
+    <a href="/admin/employees.html">עובדים</a>
+  </div>
+  <h1>חלוקת משימות</h1>
+  <div class="form-group" style="max-width:220px">
+    <label>תאריך</label>
+    <input type="date" id="dateInput">
+  </div>
+  <div id="overview"></div>
+</div>
+<script src="/common.js"></script>
+<script>
+requireAdminAuth();
+const dateInput = document.getElementById('dateInput');
+dateInput.value = todayStr();
+dateInput.onchange = load;
+
+async function load() {
+  const overview = document.getElementById('overview');
+  overview.innerHTML = 'טוען...';
+  try {
+    const data = await adminGet(`/api/admin/overview?date=${dateInput.value}`);
+    if (data.rows.length === 0) {
+      overview.innerHTML = '<div class="empty-state">אין עדיין עובדים במערכת</div>';
+      return;
+    }
+    overview.innerHTML = data.rows.map((row) => `
+      <h2>${row.employee.name}</h2>
+      ${row.tasks.length === 0 ? '<p class="small">אין משימות ליום זה</p>' : `
+      <table class="admin-table">
+        <thead><tr><th>משימה</th><th>סוג</th><th>סטטוס</th><th></th></tr></thead>
+        <tbody>
+          ${row.tasks.map((t) => `
+            <tr>
+              <td>${t.icon} ${t.title} ${t.subtitle ? `<span class="small">(${t.subtitle})</span>` : ''}</td>
+              <td>${t.type === 'production' ? 'ייצור' : "צ'ק-ליסט"}</td>
+              <td><span class="pill ${t.status === 'done' ? 'done' : ''}">${t.status === 'done' ? '✅ בוצע' : '⏳ לביצוע'}</span></td>
+              <td><button class="link-btn" data-delassign="${t.id}">הסר משימה</button></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+      `}
+    `).join('');
+
+    document.querySelectorAll('[data-delassign]').forEach((btn) => {
+      btn.onclick = async () => {
+        if (!confirm('להסיר את המשימה הזו מהעובד?')) return;
+        try {
+          await adminDelete(`/api/admin/assignments/${btn.dataset.delassign}`);
+          load();
+        } catch (e) {
+          alert(e.message || 'שגיאה בהסרת המשימה');
+        }
+      };
+    });
+  } catch (e) {
+    overview.innerHTML = '<div class="empty-state">שגיאה בטעינה</div>';
+  }
+}
+load();
+</script>
+</body>
+</html>

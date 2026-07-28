@@ -1,0 +1,1126 @@
+[
+  {
+    "id": "r01",
+    "title": "בחושה שוקולד",
+    "unitWeightGrams": null,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "ביצים",
+        "percent": 1.27
+      },
+      {
+        "name": "סוכר",
+        "percent": 1.42
+      },
+      {
+        "name": "שמן",
+        "percent": 0.57
+      },
+      {
+        "name": "שוקולד מומס",
+        "percent": 0.28
+      },
+      {
+        "name": "חלב שקדים",
+        "percent": 0.753
+      },
+      {
+        "name": "קקאו",
+        "percent": 0.1
+      },
+      {
+        "name": "קמח T45",
+        "percent": 1
+      },
+      {
+        "name": "קורנפלור",
+        "percent": 0.1
+      },
+      {
+        "name": "אבקת אפייה",
+        "percent": 0.025
+      }
+    ]
+  },
+  {
+    "id": "r02",
+    "title": "בחושה תבלינים",
+    "unitWeightGrams": null,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "חמאה רכה",
+        "percent": 0.61
+      },
+      {
+        "name": "סוכר לבן",
+        "percent": 0.36
+      },
+      {
+        "name": "סןכר דמררה",
+        "percent": 0.36
+      },
+      {
+        "name": "ביצים",
+        "percent": 0.59
+      },
+      {
+        "name": "וניל",
+        "percent": 0.02
+      },
+      {
+        "name": "קמח T45",
+        "percent": 1
+      },
+      {
+        "name": "אבקת אפייה",
+        "percent": 0.03
+      },
+      {
+        "name": "סודה לשתייה",
+        "percent": 0.007
+      },
+      {
+        "name": "קינמון",
+        "percent": 0.03
+      },
+      {
+        "name": "ג'ינג'ר טחון",
+        "percent": 0.007
+      },
+      {
+        "name": "מלח דק",
+        "percent": 0.018
+      },
+      {
+        "name": "שמנת חמוצה",
+        "percent": 0.4
+      },
+      {
+        "name": "דבש",
+        "percent": 0.54
+      },
+      {
+        "name": "תפוחים",
+        "percent": 1.07
+      }
+    ]
+  },
+  {
+    "id": "r03",
+    "title": "בישקוטי שקדים",
+    "unitWeightGrams": 400,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "חמאה רכה",
+        "percent": 0.418
+      },
+      {
+        "name": "סוכר לבן",
+        "percent": 0.5
+      },
+      {
+        "name": "ביצים",
+        "percent": 0.32
+      },
+      {
+        "name": "קמח T45",
+        "percent": 1
+      },
+      {
+        "name": "אבקת אפייה",
+        "percent": 0.012
+      },
+      {
+        "name": "מלח דק",
+        "percent": 0.01
+      },
+      {
+        "name": "שקדים שלמים",
+        "percent": 0.65
+      }
+    ]
+  },
+  {
+    "id": "r04",
+    "title": "בצק פריך ברטון",
+    "unitWeightGrams": null,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "חמאה",
+        "percent": 0.77
+      },
+      {
+        "name": "סוכר",
+        "percent": 0.615
+      },
+      {
+        "name": "חלמונים",
+        "percent": 0.14
+      },
+      {
+        "name": "מלח דק",
+        "percent": 0.015
+      },
+      {
+        "name": "קמח קונדיטוריה",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "id": "r05",
+    "title": "בצק שמרים עשיר",
+    "unitWeightGrams": 450,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "ביצים",
+        "percent": 0.2
+      },
+      {
+        "name": "שמנת חמוצה",
+        "percent": 0.24
+      },
+      {
+        "name": "מים קרים",
+        "percent": 0.15
+      },
+      {
+        "name": "סוכר לבן",
+        "percent": 0.18
+      },
+      {
+        "name": "מלח דק",
+        "percent": 0.02
+      },
+      {
+        "name": "שמרים",
+        "percent": 0.02
+      },
+      {
+        "name": "קורנפלור",
+        "percent": 0.115
+      },
+      {
+        "name": "קמח T45",
+        "percent": 0.5
+      },
+      {
+        "name": "קמח פיצה",
+        "percent": 0.5
+      },
+      {
+        "name": "חמאה (בסוף)",
+        "percent": 0.25
+      }
+    ]
+  },
+  {
+    "id": "r06",
+    "title": "בראוניז",
+    "unitWeightGrams": null,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "ביצים",
+        "percent": 0.52
+      },
+      {
+        "name": "סוכר לבן",
+        "percent": 1.57
+      },
+      {
+        "name": "חמאה",
+        "percent": 0.95
+      },
+      {
+        "name": "שוקולד מריר",
+        "percent": 0.95
+      },
+      {
+        "name": "קמח T45",
+        "percent": 1
+      },
+      {
+        "name": "אבקת אפייה",
+        "percent": 0.01
+      }
+    ]
+  },
+  {
+    "id": "r07",
+    "title": "בריוש שמן זית",
+    "unitWeightGrams": null,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "ביצים",
+        "percent": 0.2
+      },
+      {
+        "name": "מים קרים",
+        "percent": 0.25
+      },
+      {
+        "name": "סוכר לבן",
+        "percent": 0.1
+      },
+      {
+        "name": "מלח דק",
+        "percent": 0.025
+      },
+      {
+        "name": "שמרים",
+        "percent": 0.015
+      },
+      {
+        "name": "קורנפלור",
+        "percent": 0.115
+      },
+      {
+        "name": "קמח T45",
+        "percent": 0.5
+      },
+      {
+        "name": "קמח פיצה",
+        "percent": 0.5
+      },
+      {
+        "name": "שמן זית קפוא",
+        "percent": 0.19
+      }
+    ]
+  },
+  {
+    "id": "r08",
+    "title": "גרנולה",
+    "unitWeightGrams": null,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "שיבולת שועל",
+        "percent": 1
+      },
+      {
+        "name": "גרעיני דלעת",
+        "percent": 0.2
+      },
+      {
+        "name": "גרעיני חמניה",
+        "percent": 0.2
+      },
+      {
+        "name": "זרעי פשתן",
+        "percent": 0.2
+      },
+      {
+        "name": "שקדים פרוסים",
+        "percent": 0.2
+      },
+      {
+        "name": "שקדים שלמים",
+        "percent": 0.2
+      },
+      {
+        "name": "שומשום מלא",
+        "percent": 0.2
+      },
+      {
+        "name": "מלח דק",
+        "percent": 0.005
+      },
+      {
+        "name": "שמן קנולה",
+        "percent": 0.2
+      },
+      {
+        "name": "סילאן אורגני",
+        "percent": 0.225
+      },
+      {
+        "name": "צימוקים",
+        "percent": 0.2
+      }
+    ]
+  },
+  {
+    "id": "r09",
+    "title": "דגנים",
+    "unitWeightGrams": 730,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "קמח חיטה מלא",
+        "percent": 0.5
+      },
+      {
+        "name": "קמח פיצה",
+        "percent": 0.3
+      },
+      {
+        "name": "קמח כוסמין מלא",
+        "percent": 0.15
+      },
+      {
+        "name": "קמח שיפון",
+        "percent": 0.05
+      },
+      {
+        "name": "סובין",
+        "percent": 0.05
+      },
+      {
+        "name": "מלח",
+        "percent": 0.025
+      },
+      {
+        "name": "מחמצת כוסמין",
+        "percent": 0.07
+      },
+      {
+        "name": "מים",
+        "percent": 0.75
+      }
+    ]
+  },
+  {
+    "id": "r10",
+    "title": "חלה כוסמין",
+    "unitWeightGrams": null,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "קמח פיצה",
+        "percent": 0.5
+      },
+      {
+        "name": "חיטה מלא",
+        "percent": 0.25
+      },
+      {
+        "name": "כוסמין מלא",
+        "percent": 0.25
+      },
+      {
+        "name": "מלח",
+        "percent": 0.02
+      },
+      {
+        "name": "סוכר",
+        "percent": 0.075
+      },
+      {
+        "name": "שמרים",
+        "percent": 0.005
+      },
+      {
+        "name": "סילאן",
+        "percent": 0.075
+      },
+      {
+        "name": "שמן קנולה",
+        "percent": 0.09
+      },
+      {
+        "name": "מים",
+        "percent": 0.42
+      }
+    ]
+  },
+  {
+    "id": "r11",
+    "title": "חלה לבנה",
+    "unitWeightGrams": 567,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "קמח T45",
+        "percent": 0.5
+      },
+      {
+        "name": "קמח לחם T812",
+        "percent": 0.5
+      },
+      {
+        "name": "מלח",
+        "percent": 0.024
+      },
+      {
+        "name": "שמרים יבשים",
+        "percent": 0.02
+      },
+      {
+        "name": "סוכר",
+        "percent": 0.15
+      },
+      {
+        "name": "מים",
+        "percent": 0.37
+      },
+      {
+        "name": "ביצים",
+        "percent": 0.08
+      },
+      {
+        "name": "שמן קנולה",
+        "percent": 0.08
+      }
+    ]
+  },
+  {
+    "id": "r12",
+    "title": "כוסמין",
+    "unitWeightGrams": 750,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "ק. כוסמין מלא",
+        "percent": 1
+      },
+      {
+        "name": "מלח",
+        "percent": 0.022
+      },
+      {
+        "name": "מים",
+        "percent": 0.74
+      },
+      {
+        "name": "מחמצת כוסמין",
+        "percent": 0.11
+      }
+    ]
+  },
+  {
+    "id": "r13",
+    "title": "כוסמת טף (שיטה ישירה)",
+    "unitWeightGrams": 850,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "מחמצת כוסמת",
+        "percent": 1.5
+      },
+      {
+        "name": "קמח כוסמת",
+        "percent": 0.615
+      },
+      {
+        "name": "קמח טף",
+        "percent": 0.385
+      },
+      {
+        "name": "מלח",
+        "percent": 0.046
+      },
+      {
+        "name": "תערובת גרעינים",
+        "percent": 0.92
+      },
+      {
+        "name": "מים",
+        "percent": 2.1
+      }
+    ]
+  },
+  {
+    "id": "r14",
+    "title": "כוסמת טף (שיטת אוברנייט)",
+    "unitWeightGrams": 850,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "מחמצת כוסמת",
+        "percent": 0.25
+      },
+      {
+        "name": "קמח כוסמת",
+        "percent": 0.615
+      },
+      {
+        "name": "קמח טף",
+        "percent": 0.385
+      },
+      {
+        "name": "מלח",
+        "percent": 0.046
+      },
+      {
+        "name": "תערובת גרעינים",
+        "percent": 0.92
+      },
+      {
+        "name": "מים",
+        "percent": 2.1
+      }
+    ]
+  },
+  {
+    "id": "r15",
+    "title": "לחם אגוזים (מתכון מלא)",
+    "unitWeightGrams": 730,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "קמח פיצה",
+        "percent": 0.75
+      },
+      {
+        "name": "קמח חיטה מלא",
+        "percent": 0.2
+      },
+      {
+        "name": "קמח שיפון",
+        "percent": 0.05
+      },
+      {
+        "name": "סובין",
+        "percent": 0.01
+      },
+      {
+        "name": "מלח",
+        "percent": 0.022
+      },
+      {
+        "name": "מים",
+        "percent": 0.74
+      },
+      {
+        "name": "מחמצת כוסמין",
+        "percent": 0.2
+      }
+    ]
+  },
+  {
+    "id": "r16",
+    "title": "לחם באגט",
+    "unitWeightGrams": 730,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "קמח פיצה",
+        "percent": 0.95
+      },
+      {
+        "name": "קמח שיפון",
+        "percent": 0.05
+      },
+      {
+        "name": "סובין",
+        "percent": 0.01
+      },
+      {
+        "name": "מלח",
+        "percent": 0.022
+      },
+      {
+        "name": "שמרים",
+        "percent": 0.002
+      },
+      {
+        "name": "מים",
+        "percent": 0.7
+      },
+      {
+        "name": "מחמצת כוסמין",
+        "percent": 0.2
+      }
+    ]
+  },
+  {
+    "id": "r17",
+    "title": "לחם זיתים",
+    "unitWeightGrams": 730,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "קמח פיצה",
+        "percent": 0.75
+      },
+      {
+        "name": "קמח חיטה מלא",
+        "percent": 0.2
+      },
+      {
+        "name": "קמח שיפון",
+        "percent": 0.05
+      },
+      {
+        "name": "מלח",
+        "percent": 0.02
+      },
+      {
+        "name": "סובין",
+        "percent": 0.01
+      },
+      {
+        "name": "מים",
+        "percent": 0.74
+      },
+      {
+        "name": "מחמצת כוסמין",
+        "percent": 0.2
+      },
+      {
+        "name": "זיתי קלמטה",
+        "percent": 0.18
+      },
+      {
+        "name": "סולת",
+        "percent": 0.02
+      }
+    ]
+  },
+  {
+    "id": "r18",
+    "title": "מלית שוקולד",
+    "unitWeightGrams": null,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "שוקולד מריר",
+        "percent": 1
+      },
+      {
+        "name": "קקאו כהה",
+        "percent": 0.066
+      },
+      {
+        "name": "אבקת סוכר",
+        "percent": 0.2
+      }
+    ]
+  },
+  {
+    "id": "r19",
+    "title": "נמסיס",
+    "unitWeightGrams": null,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "ביצים",
+        "percent": 2.53
+      },
+      {
+        "name": "סוכר",
+        "percent": 2
+      },
+      {
+        "name": "שוקולד מריר",
+        "percent": 2
+      },
+      {
+        "name": "שמן",
+        "percent": 1.5
+      },
+      {
+        "name": "שקד טחון",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "id": "r20",
+    "title": "עוגיות אגוזים",
+    "unitWeightGrams": 15,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "חמאה חומה",
+        "percent": 0.75
+      },
+      {
+        "name": "סוכר לבן",
+        "percent": 0.3
+      },
+      {
+        "name": "סוכר דמררה",
+        "percent": 0.6
+      },
+      {
+        "name": "ביצים",
+        "percent": 0.35
+      },
+      {
+        "name": "וניל",
+        "percent": 0.016
+      },
+      {
+        "name": "קמח כוסמין",
+        "percent": 0.5
+      },
+      {
+        "name": "קמח T45",
+        "percent": 0.5
+      },
+      {
+        "name": "סודה לשתיה",
+        "percent": 0.012
+      },
+      {
+        "name": "מלח דק",
+        "percent": 0.02
+      },
+      {
+        "name": "לוז קלוי קצוץ",
+        "percent": 0.4
+      },
+      {
+        "name": "פקאן קלוי קצוץ",
+        "percent": 0.3
+      },
+      {
+        "name": "מלך קלוי קצוץ",
+        "percent": 0.4
+      }
+    ]
+  },
+  {
+    "id": "r21",
+    "title": "עוגיות טחינה",
+    "unitWeightGrams": 13,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "חמאה רכה",
+        "percent": 0.57
+      },
+      {
+        "name": "סוכר לבן",
+        "percent": 0.57
+      },
+      {
+        "name": "טחינה",
+        "percent": 0.685
+      },
+      {
+        "name": "ביצים",
+        "percent": 0.157
+      },
+      {
+        "name": "קמח T45",
+        "percent": 1
+      },
+      {
+        "name": "אבקת אפייה",
+        "percent": 0.014
+      }
+    ]
+  },
+  {
+    "id": "r22",
+    "title": "פוקצ'ה",
+    "unitWeightGrams": 220,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "קמח פיצה",
+        "percent": 1
+      },
+      {
+        "name": "מלח",
+        "percent": 0.025
+      },
+      {
+        "name": "סוכר לבן",
+        "percent": 0.01
+      },
+      {
+        "name": "שמרים יבשים",
+        "percent": 0.002
+      },
+      {
+        "name": "מים",
+        "percent": 0.7
+      },
+      {
+        "name": "שמן זית",
+        "percent": 0.05
+      },
+      {
+        "name": "מים 2",
+        "percent": 0.08
+      }
+    ]
+  },
+  {
+    "id": "r23",
+    "title": "פיצה",
+    "unitWeightGrams": 150,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "קמח פיצה",
+        "percent": 1
+      },
+      {
+        "name": "מלח",
+        "percent": 0.0266
+      },
+      {
+        "name": "סוכר לבן",
+        "percent": 0.053
+      },
+      {
+        "name": "שמרים יבשים",
+        "percent": 0.002
+      },
+      {
+        "name": "מים",
+        "percent": 0.68
+      },
+      {
+        "name": "שמן קנולה",
+        "percent": 0.085
+      }
+    ]
+  },
+  {
+    "id": "r24",
+    "title": "קרם פטיסייר",
+    "unitWeightGrams": null,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "חלמונים",
+        "percent": 1.7
+      },
+      {
+        "name": "סוכר",
+        "percent": 3
+      },
+      {
+        "name": "קורנפלור",
+        "percent": 1
+      },
+      {
+        "name": "חלב",
+        "percent": 12.005
+      }
+    ]
+  },
+  {
+    "id": "r25",
+    "title": "קרם פרוג'יפן",
+    "unitWeightGrams": null,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "חמאה",
+        "percent": 2.8
+      },
+      {
+        "name": "סוכר",
+        "percent": 2.8
+      },
+      {
+        "name": "שקדים טחונים",
+        "percent": 2.5
+      },
+      {
+        "name": "קמח קונדיטוריה",
+        "percent": 1
+      },
+      {
+        "name": "ביצים",
+        "percent": 2.2
+      }
+    ]
+  },
+  {
+    "id": "r26",
+    "title": "קרם שקדים אפוי",
+    "unitWeightGrams": null,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "חמאה רכה",
+        "percent": 1.13
+      },
+      {
+        "name": "אבקת סוכר",
+        "percent": 1.13
+      },
+      {
+        "name": "ביצים",
+        "percent": 0.55
+      },
+      {
+        "name": "שקדים טחונים",
+        "percent": 1
+      },
+      {
+        "name": "קורנפלור",
+        "percent": 0.3
+      }
+    ]
+  },
+  {
+    "id": "r27",
+    "title": "קרקר ללא גלוטן",
+    "unitWeightGrams": null,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "גרעיני חמניה",
+        "percent": 1
+      },
+      {
+        "name": "גרעיני דלעת",
+        "percent": 0.45
+      },
+      {
+        "name": "זרעי פשתן",
+        "percent": 1
+      },
+      {
+        "name": "צ'יה",
+        "percent": 0.5
+      },
+      {
+        "name": "שומשום מלא",
+        "percent": 0.45
+      },
+      {
+        "name": "מלח דק",
+        "percent": 0.07
+      },
+      {
+        "name": "פלפל שחור",
+        "percent": 0.025
+      },
+      {
+        "name": "קורנפלור",
+        "percent": 0.58
+      },
+      {
+        "name": "מים קרים",
+        "percent": 0.8
+      },
+      {
+        "name": "טחינה גולמית",
+        "percent": 0.013
+      },
+      {
+        "name": "שמן זית",
+        "percent": 0.41
+      },
+      {
+        "name": "מים רותחים",
+        "percent": 2.2
+      }
+    ]
+  },
+  {
+    "id": "r28",
+    "title": "שוקוציפס כוסמין פקאן",
+    "unitWeightGrams": 15,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "חמאה חומה",
+        "percent": 0.75
+      },
+      {
+        "name": "סוכר לבן",
+        "percent": 0.3
+      },
+      {
+        "name": "סוכר דמררה",
+        "percent": 0.6
+      },
+      {
+        "name": "ביצים",
+        "percent": 0.35
+      },
+      {
+        "name": "וניל",
+        "percent": 0.016
+      },
+      {
+        "name": "קמח T45",
+        "percent": 0.5
+      },
+      {
+        "name": "סודה לשתיה",
+        "percent": 0.012
+      },
+      {
+        "name": "מלח דק",
+        "percent": 0.02
+      },
+      {
+        "name": "פקאן קצוץ",
+        "percent": 0.3
+      },
+      {
+        "name": "שוקולד מריר",
+        "percent": 0.8
+      }
+    ]
+  },
+  {
+    "id": "r29",
+    "title": "תערובת גרעינים (רכיב פנימי למתכון דגנים)",
+    "unitWeightGrams": null,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "תערובת גרעינים",
+        "percent": 0.12
+      },
+      {
+        "name": "גרעיני דלעת",
+        "percent": 0.04
+      },
+      {
+        "name": "גרעיני חמניה",
+        "percent": 0.04
+      }
+    ]
+  },
+  {
+    "id": "r30",
+    "title": "תפוזים של אמא",
+    "unitWeightGrams": null,
+    "unitLabel": "יחידה",
+    "ingredients": [
+      {
+        "name": "חלבונים",
+        "percent": 0.587
+      },
+      {
+        "name": "סוכר לבן",
+        "percent": 0.67
+      },
+      {
+        "name": "אבקת אפייה",
+        "percent": 0.027
+      },
+      {
+        "name": "שמן",
+        "percent": 0.4
+      },
+      {
+        "name": "חלמונים",
+        "percent": 0.293
+      },
+      {
+        "name": "קמח T45",
+        "percent": 1
+      },
+      {
+        "name": "סוכר לבן (תוספת 2)",
+        "percent": 0.66
+      },
+      {
+        "name": "מיץ תפוזים",
+        "percent": 0.625
+      }
+    ]
+  }
+]

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כניסת מנהל - עוזר המאפייה</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <span>🔐 כניסת מנהל</span>
+  <a href="/index.html">חזרה לאפליקציה</a>
+</header>
+<div class="container" style="max-width:420px">
+  <h1>כניסת מנהל</h1>
+  <div class="form-group">
+    <label>סיסמה</label>
+    <input type="password" id="pw" autofocus>
+  </div>
+  <button class="btn big" id="loginBtn">כניסה</button>
+  <p id="err" style="color:#B23A3A;font-size:16px"></p>
+</div>
+<script src="/common.js"></script>
+<script>
+document.getElementById('loginBtn').onclick = async () => {
+  const pw = document.getElementById('pw').value;
+  const err = document.getElementById('err');
+  err.textContent = '';
+  try {
+    const res = await fetch('/api/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: pw }),
+    });
+    const data = await res.json();
+    if (data.ok) {
+      sessionStorage.setItem('adminPassword', pw);
+      location.href = '/admin/dashboard.html';
+    } else {
+      err.textContent = data.error || 'סיסמה שגויה';
+    }
+  } catch (e) {
+    err.textContent = 'שגיאה בהתחברות';
+  }
+};
+document.getElementById('pw').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') document.getElementById('loginBtn').click();
+});
+</script>
+</body>
+</html>

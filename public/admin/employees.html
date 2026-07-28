@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>עובדים - פאנל ניהול</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <span>🔐 פאנל ניהול</span>
+  <a href="/index.html">לאפליקציה</a>
+</header>
+<div class="container">
+  <div class="admin-nav">
+    <a href="/admin/dashboard.html">חלוקת משימות</a>
+    <a href="/admin/plan.html">תוכנית ייצור</a>
+    <a href="/admin/recipes.html">מתכונים</a>
+    <a href="/admin/checklists.html">צ'ק-ליסטים</a>
+    <a href="/admin/employees.html" class="active">עובדים</a>
+  </div>
+  <h1>עובדים</h1>
+  <div class="form-group" style="display:flex; gap:10px; max-width:500px">
+    <input type="text" id="nameInput" placeholder="שם העובד">
+    <button class="btn" id="addBtn">הוסף</button>
+  </div>
+  <table class="admin-table" style="max-width:500px">
+    <thead><tr><th>שם</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+<script src="/common.js"></script>
+<script>
+requireAdminAuth();
+
+async function load() {
+  const employees = await adminGet('/api/admin/data').then(d => d.employees);
+  document.getElementById('rows').innerHTML = employees.map(e => `
+    <tr>
+      <td>${e.name}</td>
+      <td><button class="link-btn" data-id="${e.id}">מחק</button></td>
+    </tr>
+  `).join('') || '<tr><td colspan="2" class="small">אין עדיין עובדים</td></tr>';
+
+  document.querySelectorAll('[data-id]').forEach(btn => {
+    btn.onclick = async () => {
+      if (!confirm('למחוק את העובד? כל המשימות שהוקצו לו יימחקו.')) return;
+      await adminDelete(`/api/admin/employees/${btn.dataset.id}`);
+      load();
+    };
+  });
+}
+
+document.getElementById('addBtn').onclick = async () => {
+  const input = document.getElementById('nameInput');
+  if (!input.value.trim()) return;
+  await adminPost('/api/admin/employees', { name: input.value.trim() });
+  input.value = '';
+  load();
+};
+
+load();
+</script>
+</body>
+</html>

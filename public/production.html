@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>מתכון - עוזר המאפייה</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <span>🥖 מתכון</span>
+  <a href="/tasks.html">חזרה למשימות</a>
+</header>
+<div class="container" id="app">
+  <div class="empty-state">טוען...</div>
+</div>
+<script src="/common.js"></script>
+<script>
+requireEmployee();
+const id = qs('id');
+const app = document.getElementById('app');
+
+async function init() {
+  try {
+    const data = await apiGet(`/api/assignment/${id}`);
+    if (!data.recipe || !data.production) {
+      app.innerHTML = '<div class="empty-state">המשימה הזו לא נמצאה</div>';
+      return;
+    }
+    render(data);
+  } catch (e) {
+    app.innerHTML = '<div class="empty-state">שגיאה בטעינת המתכון</div>';
+  }
+}
+
+function render(data) {
+  const { assignment, production, recipe } = data;
+  if (assignment.status === 'done') {
+    app.innerHTML = `
+      <div class="success-screen">
+        <div class="big-emoji">✅</div>
+        <h1>כל הכבוד! סיימת את ${recipe.title}</h1>
+        <a class="btn big" href="/tasks.html">חזרה למשימות</a>
+      </div>
+    `;
+    return;
+  }
+
+  const qtyLabel = production.mode === 'units'
+    ? `${production.inputValue} ${recipe.unitLabel || 'יחידות'}`
+    : `${production.inputValue} ק"ג בצק`;
+
+  const rows = production.computedIngredients.map((ing) => `
+    <tr>
+      <td>${ing.name}${ing.note ? `<div class="small" style="font-weight:normal;color:#7a6a5c;margin-top:2px">${ing.note}</div>` : ''}</td>
+      <td class="qty">${formatWeight(ing.grams)}</td>
+    </tr>
+  `).join('');
+
+  app.innerHTML = `
+    <h1>${recipe.title}</h1>
+    <p style="font-size:22px">היעד היום: <strong>${qtyLabel}</strong></p>
+    <table class="ingredient-table">
+      <thead><tr><th>חומר גלם</th><th>כמות</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div class="btn-row">
+      <button class="btn big" id="doneBtn">סיימתי לשקול הכל ✅</button>
+    </div>
+  `;
+
+  document.getElementById('doneBtn').onclick = async () => {
+    await apiPost(`/api/assignment/${id}/complete`);
+    render({ assignment: { ...assignment, status: 'done' }, production, recipe });
+  };
+}
+
+init();
+</script>
+</body>
+</html>

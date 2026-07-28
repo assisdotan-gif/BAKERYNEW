@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>צ'ק-ליסט - עוזר המאפייה</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <span>📋 צ'ק-ליסט</span>
+  <a href="/tasks.html">חזרה למשימות</a>
+</header>
+<div class="container" id="app">
+  <div class="empty-state">טוען...</div>
+</div>
+<script src="/common.js"></script>
+<script>
+requireEmployee();
+const id = qs('id');
+const app = document.getElementById('app');
+
+async function init() {
+  try {
+    const data = await apiGet(`/api/assignment/${id}`);
+    if (!data.checklist) {
+      app.innerHTML = '<div class="empty-state">המשימה הזו לא נמצאה</div>';
+      return;
+    }
+    render(data);
+  } catch (e) {
+    app.innerHTML = '<div class="empty-state">שגיאה בטעינה</div>';
+  }
+}
+
+function render(data) {
+  const { assignment, checklist } = data;
+  const checkedSet = new Set(assignment.checkedItems || []);
+
+  if (assignment.status === 'done') {
+    app.innerHTML = `
+      <div class="success-screen">
+        <div class="big-emoji">✅</div>
+        <h1>כל הכבוד! סיימת את ${checklist.title}</h1>
+        <a class="btn big" href="/tasks.html">חזרה למשימות</a>
+      </div>
+    `;
+    return;
+  }
+
+  const items = checklist.items.map((text, i) => `
+    <div class="checklist-item ${checkedSet.has(i) ? 'checked' : ''}" data-i="${i}">
+      <input type="checkbox" ${checkedSet.has(i) ? 'checked' : ''}>
+      <span>${text}</span>
+    </div>
+  `).join('');
+
+  app.innerHTML = `
+    <h1>${checklist.title}</h1>
+    <div id="items">${items}</div>
+  `;
+
+  document.querySelectorAll('.checklist-item').forEach((el) => {
+    el.onclick = async () => {
+      const i = Number(el.dataset.i);
+      const nowChecked = !checkedSet.has(i);
+      await apiPost(`/api/assignment/${id}/check-item`, { index: i, checked: nowChecked });
+      init();
+    };
+  });
+}
+
+init();
+</script>
+</body>
+</html>

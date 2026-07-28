@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>צ'ק-ליסטים - פאנל ניהול</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <span>🔐 פאנל ניהול</span>
+  <a href="/index.html">לאפליקציה</a>
+</header>
+<div class="container">
+  <div class="admin-nav">
+    <a href="/admin/dashboard.html">חלוקת משימות</a>
+    <a href="/admin/plan.html">תוכנית ייצור</a>
+    <a href="/admin/recipes.html">מתכונים</a>
+    <a href="/admin/checklists.html" class="active">צ'ק-ליסטים</a>
+    <a href="/admin/employees.html">עובדים</a>
+  </div>
+  <h1>צ'ק-ליסטים</h1>
+  <div id="list"></div>
+
+  <h2>הוספת צ'ק-ליסט חדש</h2>
+  <div class="form-group">
+    <label>כותרת</label>
+    <input type="text" id="newTitle" placeholder="לדוגמה: פתיחת בוקר">
+  </div>
+  <div class="form-group">
+    <label>אייקון (אימוג'י)</label>
+    <input type="text" id="newIcon" placeholder="🔑" value="📋">
+  </div>
+  <div class="form-group">
+    <label>פריטים (שורה לכל פריט)</label>
+    <textarea id="newItems" rows="5" style="width:100%; font-size:18px; padding:10px; border-radius:10px; border:2px solid #D8C3A5; font-family:inherit" placeholder="להדליק אורות&#10;לנגב שולחנות"></textarea>
+  </div>
+  <button class="btn" id="addBtn">הוסף צ'ק-ליסט</button>
+</div>
+<script src="/common.js"></script>
+<script>
+requireAdminAuth();
+
+async function load() {
+  const checklists = await adminGet('/api/admin/data').then(d => d.checklists);
+  document.getElementById('list').innerHTML = checklists.map(c => `
+    <div class="card" style="text-align:right; cursor:default; margin-bottom:14px">
+      <div style="display:flex; justify-content:space-between; align-items:center">
+        <span>${c.icon} ${c.title}</span>
+        <button class="link-btn" data-id="${c.id}">מחק</button>
+      </div>
+      <ul style="font-size:16px; font-weight:normal; margin-top:8px">
+        ${c.items.map(i => `<li>${i}</li>`).join('')}
+      </ul>
+    </div>
+  `).join('') || '<p class="small">אין עדיין צ\'ק-ליסטים</p>';
+
+  document.querySelectorAll('[data-id]').forEach(btn => {
+    btn.onclick = async () => {
+      if (!confirm('למחוק את הצ\'ק-ליסט?')) return;
+      await adminDelete(`/api/admin/checklists/${btn.dataset.id}`);
+      load();
+    };
+  });
+}
+
+document.getElementById('addBtn').onclick = async () => {
+  const title = document.getElementById('newTitle').value.trim();
+  const icon = document.getElementById('newIcon').value.trim() || '📋';
+  const items = document.getElementById('newItems').value.split('\n').map(s => s.trim()).filter(Boolean);
+  if (!title || items.length === 0) { alert('יש למלא כותרת ולפחות פריט אחד'); return; }
+  await adminPost('/api/admin/checklists', { title, icon, items });
+  document.getElementById('newTitle').value = '';
+  document.getElementById('newItems').value = '';
+  load();
+};
+
+load();
+</script>
+</body>
+</html>

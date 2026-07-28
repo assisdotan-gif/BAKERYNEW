@@ -1,0 +1,12 @@
+{
+  "name": "bakery-assistant",
+  "version": "1.0.0",
+  "description": "עוזר המאפייה - אפליקציית ניהול משימות ומתכונים",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
